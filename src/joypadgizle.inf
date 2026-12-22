@@ -1,0 +1,70 @@
+;
+; joypadgizle: gercek kolu Joypad disindaki programlardan gizleyen UMDF2 filtresi.
+; Gercek kolun HID aygitina input.inf'teki ham kurulumun yerine kurulur.
+; GPL-3.0-or-later; bkz. LICENSE ve NOTICE.md.
+;
+; Not: Windows'un kendi input.inf'i bu paketten ustun siralanir; bu yuzden Joypad
+; filtreyi kolun takili oldugu aygita zorla kurar (UpdateDriverForPlugAndPlayDevices,
+; INSTALLFLAG_FORCE). Kol baska bir USB girisine takilirsa yeniden kurulmasi gerekir.
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ProviderName%
+CatalogFile = joypadgizle.cat
+DriverVer   = 12/11/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+joypadgizle.dll = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+; DragonRise (Generic USB Joystick) ve "USB Gamepad" kollari
+[Standard.NTamd64]
+%DeviceDesc% = Gizle_Install, HID\VID_0079&PID_0006
+%DeviceDesc% = Gizle_Install, HID\VID_0810&PID_0001
+
+[Gizle_Install.NT]
+CopyFiles = Gizle_CopyFiles
+
+[Gizle_CopyFiles]
+joypadgizle.dll
+
+[Gizle_Install.NT.Services]
+AddService = WUDFRd,0x000001fa,WUDFRD_Service
+
+[WUDFRD_Service]
+DisplayName   = %WudfRdDesc%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %10%\System32\Drivers\WUDFRd.sys
+
+[Gizle_Install.NT.Wdf]
+UmdfService             = joypadgizle, Gizle_UmdfService
+UmdfServiceOrder        = joypadgizle
+; Istemcinin surec adini okumak icin kimligine burunme gerekir.
+UmdfImpersonationLevel  = Impersonation
+UmdfMethodNeitherAction = Copy
+; UmdfKernelModeClientPolicy verilmez: cekirdek modu istemcileri reddedilir.
+
+[Gizle_UmdfService]
+UmdfLibraryVersion = 2.15.0
+ServiceBinary      = %13%\joypadgizle.dll
+
+[Strings]
+ProviderName     = "joystick-surucu"
+ManufacturerName = "joystick-surucu"
+DeviceDesc       = "Joypad ile gizlenen oyun kolu"
+DiskName         = "joypadgizle"
+WudfRdDesc       = "Windows Driver Foundation - User-mode Driver Framework Reflector"

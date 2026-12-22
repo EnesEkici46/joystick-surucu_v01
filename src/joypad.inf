@@ -1,0 +1,72 @@
+;
+; joypad: sanal Xbox 360 kolu (UMDF2). GPL-3.0-or-later; bkz. LICENSE ve NOTICE.md.
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+; XnaComposite degil: o sinif WGI'ye ikinci bir kol gibi gorunur.
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+CatalogFile = joypad.cat
+DriverVer   = 11/30/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+joypad.dll = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceDesc% = Pad_Install, SWD\JOYPAD_XUSB
+
+[Pad_Install.NT]
+CopyFiles = Pad_CopyFiles
+
+[Pad_CopyFiles]
+joypad.dll
+
+[Pad_Install.NT.HW]
+AddReg = Pad_HW_AddReg
+
+[Pad_HW_AddReg]
+HKR,,"XusbMode",0x00010001,1
+; xinputhid System sinifina baglanmaz; WGI bu yaziyi gorunce XUSB yolunu kullanir.
+HKR,,"UpperFilters",0x00010008,"xinputhid"
+; SYSTEM ve Yoneticiler tam, herkes okuma/yazma (oyunlar ve besleme programi acabilsin).
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;WD)"
+
+[Pad_Install.NT.Services]
+AddService = WUDFRd,0x000001fa,WUDFRD_Service
+
+[WUDFRD_Service]
+DisplayName   = %WudfRdDesc%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %10%\System32\Drivers\WUDFRd.sys
+
+[Pad_Install.NT.Wdf]
+UmdfService              = joypad, Pad_UmdfService
+UmdfServiceOrder         = joypad
+UmdfFileObjectPolicy     = AllowNullAndUnknownFileObjects
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+UmdfImpersonationLevel   = Impersonation
+
+[Pad_UmdfService]
+UmdfLibraryVersion = 2.15.0
+ServiceBinary      = %13%\joypad.dll
+
+[Strings]
+ProviderName     = "joystick-surucu"
+ManufacturerName = "joystick-surucu"
+DeviceDesc       = "Joypad sanal Xbox kolu"
+DiskName         = "joypad"
+WudfRdDesc       = "Windows Driver Foundation - User-mode Driver Framework Reflector"

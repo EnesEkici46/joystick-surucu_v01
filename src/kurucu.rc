@@ -1,0 +1,38 @@
+#include <windows.h>
+#include "kurucu.h"
+
+1 ICON "joypad.ico"
+
+/* Dosyalar dist\Joypad\ klasorunden gelir (build.ps1 rc /I ile verir). */
+KUR_EXE     RCDATA "Joypad.exe"
+KUR_DLL     RCDATA "joypad.dll"
+KUR_INF     RCDATA "joypad.inf"
+KUR_CAT     RCDATA "joypad.cat"
+KUR_LICENSE RCDATA "LICENSE"
+KUR_NOTICE  RCDATA "NOTICE.md"
+KUR_OKU     RCDATA "OKU.txt"
+KUR_KAYNAK  RCDATA "kaynak.zip"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041F04B0"
+    BEGIN
+      VALUE "FileDescription", "Joypad kurulumu"
+      VALUE "ProductName", "Joypad"
+      VALUE "FileVersion", "1.1.0"
+      VALUE "ProductVersion", "1.1.0"
+      VALUE "LegalCopyright", "GPL-3.0-or-later"
+      VALUE "OriginalFilename", "JoypadKurulum.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x041F, 1200
+  END
+END

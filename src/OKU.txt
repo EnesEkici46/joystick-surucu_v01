@@ -1,0 +1,50 @@
+JOYPAD — eski USB joystick'i Xbox kolu gibi gösterir
+====================================================
+
+Ne işe yarar
+------------
+Bazı oyunlar yalnız Xbox kolunu tanır.
+Joypad, bilgisayara takılı sıradan bir USB joystick'i okur ve oyunlara
+"Xbox 360 kolu" olarak gösterir.
+
+Kurulum (bir kez)
+-----------------
+1. JoypadKurulum.exe'yi aç, "Kur"a bas.
+   - "Windows bilgisayarınızı korudu" uyarısı çıkarsa: "Ek bilgi" ->
+     "Yine de çalıştır". (Joypad imzasız, uyarı bu yüzden.)
+   Joypad kendi klasörüne kurulur, masaüstüne ve Başlat menüsüne kısayol gelir.
+2. Joypad açılınca "Uygulama" sekmesinde "Sürücüyü kur"a bas, neyin
+   değişeceğini oku, "Kur"a bas, yönetici izni (UAC) penceresine "Evet" de.
+Kaldırmak için: Ayarlar -> Uygulamalar -> Joypad -> Kaldır (sürücü de gider).
+
+Her oynayışta
+-------------
+1. Joystick'i tak, Joypad'ı kısayoldan aç.
+2. "Sanal kolu başlat"a bas (ya da Ctrl+Alt+J). Sonra oyunu aç.
+3. Tuşlar yanlış yerdeyse "Tuşlar" sekmesinde "Ata"ya basıp koldaki tuşa bas.
+   "Kaydet" ile sakla. Çubuklar sekmesinden kalibrasyon yapabilirsin.
+Joypad Windows açılınca kendiliğinden başlamaz.
+
+Sürücü kurulunca ne değişir
+---------------------------
+- Yalnız bu bilgisayara özel bir imza sertifikası üretilir, sürücü onunla
+  imzalanır ve sertifikanın özel anahtarı hemen silinir.
+- Sertifikanın açık kısmı Windows'un güvenilir listelerine eklenir.
+- Bir "Joypad sanal Xbox kolu" aygıtı oluşur.
+Hepsi "Uygulama" sekmesindeki "Sürücüyü kaldır" ile geri alınır.
+Ayarlar %APPDATA%\Joypad klasöründe durur.
+
+Sorun çıkarsa
+-------------
+- Joypad hiç açılmıyor ve "engellendi" diyorsa: Smart App Control açık
+  olabilir (Windows Güvenliği -> Uygulama ve tarayıcı denetimi). Açıkken
+  imzasız programlar çalışmaz. Kapatmak geri alınamaz, iyi düşün.
+- Oyun açılınca bir menü/arkadaş paneli açılıyorsa: oyunun ya da
+  başlatıcının (EA uygulaması vb.) oyun içi arayüz kısayolu çakışıyor
+  olabilir; o uygulamanın ayarlarından kapat.
+- Kurulum günlüğü: C:\ProgramData\Joypad\kurulum.log
+
+Lisans
+------
+Joypad GPL-3.0-or-later lisanslıdır (LICENSE). Üçüncü taraf bildirimi
+NOTICE.md'de. Kaynak kodu bu pakette: kaynak.zip.

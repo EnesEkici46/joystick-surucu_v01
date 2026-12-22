@@ -1,0 +1,7 @@
+.wdk/
+build/
+dist/
+denemeler/*.exe
+denemeler/*.obj
+denemeler/*.ini
+denemeler/profiller/
